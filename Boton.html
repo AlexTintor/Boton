@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botones de Competencia</title>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            font-family: sans-serif;
+            /* Color de fondo inicial, que cambiará con el script */
+            background-color: #f0f0f0;
+            transition: background-color 0.5s ease;
+            /* Transición suave para el cambio de color */
+        }
+
+        button {
+            padding: 1rem 2rem;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 0;
+            color: white;
+            width: 80%;
+            height: 300px;
+            /* Mantienes la altura para que sean grandes */
+            border-radius: 8px;
+            transition: opacity 0.3s ease;
+            /* Transición para cuando se deshabilita */
+        }
+
+        /* Estilo para los botones deshabilitados (se verán más apagados) */
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .Azul {
+            background-color: #007bff;
+        }
+
+        .Rojo {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="botonAzul" class="Azul" onclick="registrarGanador(this)">Botón Azul</button>
+    <button id="botonRojo" class="Rojo" onclick="registrarGanador(this)">Botón Rojo</button>
+
+    <script>
+        // --- COLORES SUAVES PARA EL FONDO ---
+        // Color pastel o tinto del Azul (#007bff)
+        const FONDO_AZUL = '#b3d9ff';
+        // Color pastel o tinto del Rojo (#dc3545)
+        const FONDO_ROJO = '#f9c8cf';
+
+        // Variable para controlar si ya hay un ganador (clave para evitar doble victoria)
+        let juegoTerminado = false;
+
+        function registrarGanador(botonGanador) {
+
+            // Si el juego ya terminó (es decir, el otro botón ya fue presionado), salimos de la función inmediatamente.
+            if (juegoTerminado) {
+                return;
+            }
+
+            // --- PASO 1: MARCAR EL JUEGO COMO TERMINADO ---
+            // El primero que llegue aquí gana, y esta línea detiene el otro evento, incluso si ocurre milisegundos después.
+            juegoTerminado = true;
+
+            // --- PASO 2: DESHABILITAR AMBOS BOTONES ---
+            const botonAzul = document.getElementById('botonAzul');
+            const botonRojo = document.getElementById('botonRojo');
+
+            botonAzul.disabled = true;
+            botonRojo.disabled = true;
+
+            // --- PASO 3: CAMBIAR EL FONDO ---
+            const body = document.body;
+            let colorFondo;
+
+            // Determinamos el color de fondo según la clase del botón presionado
+            if (botonGanador.classList.contains('Azul')) {
+                colorFondo = FONDO_AZUL;
+                console.log('¡Ganó el Azul!');
+            } else {
+                colorFondo = FONDO_ROJO;
+                console.log('¡Ganó el Rojo!');
+            }
+
+            body.style.backgroundColor = colorFondo;
+
+            // Opcional: mostrar quién ganó justo debajo de los botones
+            const mensaje = document.createElement('h1');
+            mensaje.textContent = `¡${botonGanador.textContent}!`;
+            mensaje.style.color = botonGanador.style.backgroundColor; // Usa el color fuerte del botón
+            document.body.appendChild(mensaje);
+        }
+    </script>
+</body>
+
+</html>
